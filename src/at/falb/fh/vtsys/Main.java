@@ -1,27 +1,28 @@
-package at.falb.fh.vtsys;
+package src.at.falb.fh.vtsys;
 
-import at.falb.games.alcatraz.api.Alcatraz;
-import at.falb.games.alcatraz.api.IllegalMoveException;
-import at.falb.games.alcatraz.api.MoveListener;
-import at.falb.games.alcatraz.api.Player;
-import at.falb.games.alcatraz.api.Prisoner;
 import java.util.ArrayList;
 import java.util.List;
+
+import src.at.falb.games.alcatraz.api.Alcatraz;
+import src.at.falb.games.alcatraz.api.IllegalMoveException;
+import src.at.falb.games.alcatraz.api.MoveListener;
+import src.at.falb.games.alcatraz.api.Player;
+import src.at.falb.games.alcatraz.api.Prisoner;
 
 /**
  * A test class initializing a local Alcatraz game -- illustrating how to use
  * the Alcatraz API.
  * @author falbj, Froihofer
  */
-public class Test implements MoveListener {
+public class Main implements MoveListener {
 
   private static final byte NUM_PLAYER = 2;
-  private static final Test TEST_GAMES[] = new Test[NUM_PLAYER];
+  private static final Main TEST_GAMES[] = new Main[NUM_PLAYER];
   private static final Alcatraz ALCATRAZ_INSTANCES[] = new Alcatraz[NUM_PLAYER];
 
   private final List<Alcatraz> otherAlcatraz= new ArrayList<>(NUM_PLAYER - 1);
 
-  public Test() {
+  public Main() {
   }
 
   public void addOther(Alcatraz t) {
@@ -56,7 +57,7 @@ public class Test implements MoveListener {
     //           as the other ones run in a separate process and communication
     //           happens via RMI.
     for (int i = 0; i < NUM_PLAYER; i++) {
-      Test t = new Test();
+      Main t = new Main();
       TEST_GAMES[i] = t;
       Alcatraz a = new Alcatraz();
       a.init(NUM_PLAYER,i);
